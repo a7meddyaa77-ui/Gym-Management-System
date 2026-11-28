@@ -9,7 +9,7 @@
         public bool IsActive { get; set; }
         public ICollection<MemberShip> PlanSubscribtions { get; set; } = null!;
 
-
+        
 
     }
 }
