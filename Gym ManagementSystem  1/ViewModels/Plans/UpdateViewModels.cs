@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 using System.ComponentModel.DataAnnotations;
 
-namespace Gym_ManagementSystem__1.ViewModels
+namespace Gym_ManagementSystem__1.ViewModels.Plans
 {
     public class UpdateViewModels
     {

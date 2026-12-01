@@ -32,8 +32,8 @@ namespace Gym_ManagementSystem__1.Repositires.Classes
             }
             catch(DbUpdateConcurrencyException ex)
             {
-                Console.WriteLine(ex);
-                return 0;
+                Console.WriteLine(ex);       
+                return 0; ;
             }
         }
     } 

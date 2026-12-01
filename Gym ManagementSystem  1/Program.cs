@@ -1,6 +1,9 @@
 using Gym_ManagementSystem__1.DbContext;
+using Gym_ManagementSystem__1.Profiles;
 using Gym_ManagementSystem__1.Repositires.Classes;
 using Gym_ManagementSystem__1.Repositires.interfaces;
+using Gym_ManagementSystem__1.Services.Classes;
+using Gym_ManagementSystem__1.Services.InterFaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym_ManagementSystem__1
@@ -22,6 +25,17 @@ namespace Gym_ManagementSystem__1
             });
             builder.Services.AddScoped<IPlanReositiray, PlanRepositiray>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepositoey, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper( Config=>
+            {
+                Config.AddProfile(new MappingProfile());
+
+            });
+            builder.Services.AddScoped<ITrainerRepositry, TranierRepoSitory>();
+            builder.Services.AddScoped<ITrainerService, TrainerServices>();
+          
             #endregion
 
             var app = builder.Build();

@@ -4,6 +4,6 @@
     {
         public int BuildingNumbere{ get; set; }
         public string City { get; set; } = default!;
-        public string State { get; set; } = default!;
+        public string Street { get; set; } = default!;
     }
 }
