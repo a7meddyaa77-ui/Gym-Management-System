@@ -20,7 +20,7 @@ namespace Gym_ManagementSystem__1.Migrations
                     Photo = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address_BuildingNumbere = table.Column<int>(type: "int", nullable: false),
                     Address_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Address_State = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address_Street = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     joinDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "getdate()"),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),

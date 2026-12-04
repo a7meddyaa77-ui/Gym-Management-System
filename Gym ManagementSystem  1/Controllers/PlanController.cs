@@ -79,8 +79,7 @@ namespace Gym_ManagementSystem__1.Controllers
 
 
         }
-        
-
+       
         #endregion
         #endregion
     }

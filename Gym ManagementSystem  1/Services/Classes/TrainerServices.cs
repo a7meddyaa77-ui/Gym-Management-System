@@ -17,10 +17,20 @@ namespace Gym_ManagementSystem__1.Services.Classes
            _trainerRepositry = trainerRepositry;
             _mapper = mapper;
         }
-        public async Task<IEnumerator<TranierViewModels>> GetAllTranierAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<TranierViewModels>> GetAllTranierAsync(CancellationToken ct = default)
         {
             var Traniers = await _trainerRepositry.GetAllAsync(ct);
             return _mapper.Map<IEnumerable<Tranier>, IEnumerable<TranierViewModels>>(Traniers);
+        }
+
+        public async Task<TrainerDetailsViewMOdel?> GetTrainerDetailsAsync(int trainerId, CancellationToken ct = default)
+        {
+           var now = DateTime.UtcNow;
+            var trainer = await _trainerRepositry.GetTrainerWithCurrentUocomingAsync(trainerId, now, ct);
+            if (trainer == null) { return null; }
+            var ViewModel = _mapper.Map<TrainerDetailsViewMOdel>(trainer);
+            ViewModel.SessionCount = trainer.Sessions.Count(s => s.StartDate >= now);
+            return ViewModel;
         }
     }
 }

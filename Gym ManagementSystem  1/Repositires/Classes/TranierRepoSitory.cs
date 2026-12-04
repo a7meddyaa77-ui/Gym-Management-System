@@ -15,7 +15,21 @@ namespace Gym_ManagementSystem__1.Repositires.Classes
         }
         public async Task<IEnumerable<Tranier>> GetAllAsync(CancellationToken ct = default)
         {
-            await _dbContext.Members.AsNoTracking().ToListAsync(cancellationToken: ct);
+            return await _dbContext.Trainers
+                .AsNoTracking()
+                .ToListAsync(ct);
         }
+
+        public async Task<Tranier?> GetTrainerWithCurrentUocomingAsync(int id, DateTime now, CancellationToken ct = default)
+        {
+            return await _dbContext.Trainers
+                .AsNoTracking()
+                .Include(t => t.Sessions)
+                .Where(t => t.Sessions.Any(s => s.StartDate >= now))
+                .OrderBy(t => t.Sessions.Min(s => s.StartDate))
+                .FirstOrDefaultAsync(t => t.Id == id, ct);
+        }
+
+       
     }
 }
