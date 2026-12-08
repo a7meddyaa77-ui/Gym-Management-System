@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Gym_ManagementSystem__1.Entitys;
 using Gym_ManagementSystem__1.ViewModels.Members;
+using Gym_ManagementSystem__1.ViewModels.Memberships;
 using Gym_ManagementSystem__1.Views.Traniers;
 
 namespace Gym_ManagementSystem__1.Profiles
@@ -11,6 +12,7 @@ namespace Gym_ManagementSystem__1.Profiles
         {
             MapMember();
             MapTranier();
+            MapMembership();
 
 
         }
@@ -63,6 +65,17 @@ namespace Gym_ManagementSystem__1.Profiles
             CreateMap<Tranier, TranierViewModels>()
             .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gendar.ToString()));
             
+        }
+
+        private void MapMembership()
+        {
+            CreateMap<MemberShip, MembershipViewModel>()
+                .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name))
+                .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+                
         }
     }
 }

@@ -27,7 +27,9 @@ namespace Gym_ManagementSystem__1
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepositoey, MemberRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper( Config=>
             {
                 Config.AddProfile(new MappingProfile());
@@ -35,6 +37,7 @@ namespace Gym_ManagementSystem__1
             });
             builder.Services.AddScoped<ITrainerRepositry, TranierRepoSitory>();
             builder.Services.AddScoped<ITrainerService, TrainerServices>();
+
           
             #endregion
 

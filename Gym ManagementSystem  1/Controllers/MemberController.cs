@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Gym_ManagementSystem__1.Controllers
 {
+  
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
