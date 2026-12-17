@@ -1,10 +1,14 @@
 using Gym_ManagementSystem__1.DbContext;
+using Gym_ManagementSystem__1.Entitys.Identity;
+using Gym_ManagementSystem__1.MailHelpers;
 using Gym_ManagementSystem__1.Profiles;
 using Gym_ManagementSystem__1.Repositires.Classes;
 using Gym_ManagementSystem__1.Repositires.interfaces;
 using Gym_ManagementSystem__1.Services.Classes;
 using Gym_ManagementSystem__1.Services.InterFaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Gym_ManagementSystem__1
 {
@@ -37,9 +41,21 @@ namespace Gym_ManagementSystem__1
             });
             builder.Services.AddScoped<ITrainerRepositry, TranierRepoSitory>();
             builder.Services.AddScoped<ITrainerService, TrainerServices>();
+          //  builder.Services.AddScoped<IAnalyticservice, Analyticservice>();
+          builder.Services.AddIdentity<ApplicationUser,IdentityRole>(options=>
+          {
+              options.User.RequireUniqueEmail = true;
+              options.Password.RequireNonAlphanumeric = true;
+              options.Lockout.MaxFailedAccessAttempts =5;
+              options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+          }).AddEntityFrameworkStores<GymDbContext>()
+            .AddDefaultTokenProviders();
 
-          
+
+
             #endregion
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+            builder.Services.AddScoped<IMailService, MailServier>();
 
             var app = builder.Build();
 
